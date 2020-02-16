@@ -32,15 +32,41 @@
 <div>
 
 <h2 align="middle">Overview</h2>
-<p>Give a high-level overview of what you implemented in this project. Think about what you've built as a whole. Share your thoughts on what interesting things you've learned from completing the project.</p>
+<p>In this project, I implemented a simple rasterizer which includes the functions of drawing a triangle,
+  supersampling, basic 2D transformations, and texture mapping with different filtering functions,
+  and allows to rasterize various geometries with colors and textures on the screen.</p>
+<p>Starting from the basic functions of <code>rasterize_point</code>, <code>rasterize_line</code>, and <code>rasterize_triangle</code>,
+  basic images of colored geometries are rasterized to the screen. By increacing the sample rate, the geometries are antialiased with smoother edges and better corners.
+  The geometries can also be transformed to different positions, different scales, and different angles.
+  Textures can also be added to these geometries, by computing the barycentric coordinates of the pixels in the triangles, and mapping the corresponding points in the texture and get the color.
+  During the process of sampling, there are different sample filtering methods on both pixels and on mipmap levels, which can be combined to six ways of antialiasing.</p>
+<p>Finally, the rasterizer can take a SVG file and rasterize it on the screen, and support the actions of increase/decrease sample rate and switch between texture filtering methods on pixels/mipmap levels.</p>
+
 
 <h2 align="middle">Section I: Rasterization</h2>
 
 <h3 align="middle">Part 1: Rasterizing single-color triangles</h3>
 
-<p>Here is an example 2x2 gridlike structure using an HTML table. Each <b>tr</b> is a row and each <b>td</b> is a column in that row. You might find this useful for framing and showing your result images in an organized fashion.</p>
+<ul>
+  <li>To rasterize triangles, I sampled each pixel center in the triangle’s bonding box, and check if it is inside the triangle. If it is, then fill the pixel with the color.
+    I first started with defining the bounding box of the triangle, so that I only need to check the pixels in the bounding box instead of the whole framebuffer.
+    Then, to check if the pixel center is inside the triangle needs additional helper function <code>inside</code>.
+    It returns a boolean value that if the checked point is above all of the three line tangent vectors of the triangle, it is inside the triangle and the function returns true.
+    To avoid the winding order of the vertices causing problem, if the checked point is below all of the three line tangent vectors of the triangle, the function also returns true. </li>
+  <li>The <code>rasterize_triangle</code> function checks each sample within the bounding box of the triangle.
+    Before starting sampling, I first defined the triangle’s bounding box, by computing the maximum and minimum x, y values of the triangle’s three vertices, to get the upper left corner and the lower right corner of the bounding box.
+    So that the sampling can happen only within the box.</li>
+  <li>Milk</li>
+</ul>
 
 <div align="middle">
+    <img src="images/task1/screenshot_2-16_1-22-31.png" align="middle" width="800px"/>
+    <figcaption align="middle">screenshot of basic/test4.svg with the pixel inspector centered on an sharp corner of the red triangle.</figcaption>
+</div>
+
+
+
+<!-- <div align="middle">
   <table style="width=100%">
     <tr>
       <td>
@@ -64,7 +90,7 @@
       </td>
     </tr>
   </table>
-</div>
+</div> -->
 
 
 <h3 align="middle">Part 2: Antialiasing triangles</h3>
