@@ -54,9 +54,13 @@
 
 <h3 align="middle">Part 2: Antialiasing triangles</h3>
 
-<p>To supersample the triangle, I used supersample_buffer to store the color of each pixel’s subsamples. First, supersample_buffer is cleared and resized to width * height * sample_rate. Then I modify the <code>rasterize_triangle</code> function, by multiplying the value of the triangle’s corner by sqrt(sample_rate), so the triangle can be seen as a higher-resolution one on a larger canvas. After that, I still called <code>inside</code>. But if the point is inside the triangle, instead of calling the <code>fill_pixel</code>, I used <code>fill_supersample</code> function. This is to change the color of corresponding point on the high-res canvas, by assigning triangle’s color to the corresponding element in supersample_buffer.</p>
-<p>After going through <code>rasterize_triangle</code>, supersample_buffer needs to be downsampled to frame buffer by calling <code>resolve_to_framebuffer</code>. The RGB colors of each pixel’s subsamples are averaged, and then the averaged color is assigned to the pixel. In this way, the acute angle of the triangles are antialiased (red angle would have pink color around, instead of red pixel floating), and some steep edges are smoothed with lighter color. </p>
-<p>In order to have the points and lines corrected rendered, I also modified <code>rasterize_point</code>. I still multiply the x, y value by sqrt(sample_rate), and called <code>fill_supersample</code>. </p>
+<ul>
+    <li><p>To supersample the triangle, I used supersample_buffer to store the color of each pixel’s subsamples. First, supersample_buffer is cleared and resized to width * height * sample_rate. Then I modify the <code>rasterize_triangle</code> function, by multiplying the value of the triangle’s corner by sqrt(sample_rate), so the triangle can be seen as a higher-resolution one on a larger canvas. After that, I still called <code>inside</code>. But if the point is inside the triangle, instead of calling the <code>fill_pixel</code>, I used <code>fill_supersample</code> function. This is to change the color of corresponding point on the high-res canvas, by assigning triangle’s color to the corresponding element in supersample_buffer.</p>
+        <p>After going through <code>rasterize_triangle</code>, supersample_buffer needs to be downsampled to frame buffer by calling <code>resolve_to_framebuffer</code>. The RGB colors of each pixel’s subsamples are averaged, and then the averaged color is assigned to the pixel. In this way, the acute angle of the triangles are antialiased (red angle would have pink color around, instead of red pixel floating), and some steep edges are smoothed with lighter color. </p>
+        <p>In order to have the points and lines corrected rendered, I also modified <code>rasterize_point</code>. I still multiply the x, y value by sqrt(sample_rate), and called <code>fill_supersample</code>.</p>
+    </li>
+    <li><p>The below figures show the same sharp angle at different sample rates.</p>
+    </li>
  
   <div align="middle">
     <table style="width=100%">
@@ -86,7 +90,9 @@
 
 
 <h3 align="middle">Part 3: Transforms</h3>
-<p>The robot is in the position of running. I used rotate and changed the values of translate to make the pose of the robot’s arms and legs look like running. The legs are moved lower so that the right leg won’t overlap with the right arm. The body’ s proportion was also changed and moved down to match the lower legs.</p>
+<ul>
+    <li><p>The robot is in the position of running. I used rotate and changed the values of translate to make the pose of the robot’s arms and legs look like running. The legs are moved lower so that the right leg won’t overlap with the right arm. The body’ s proportion was also changed and moved down to match the lower legs.</p>
+    </li>
 
 <div align="middle">
     <img src="images/task3/screenshot_2-16_16-42-54.png" align="middle" width="1000px"/>
@@ -97,8 +103,9 @@
 
 <h3 align="middle">Part 4: Barycentric coordinates</h3>
 
-<p>Barycentric coordinates is a coordinate system that helps compute the coordinate of a point inside the triangle. The coordinate depends on the point(P)’s relative location to the triangle(ABC)’s vertices / the ratios of the areas of PAB, PAC, and PBC.</p>
-<p>The images show the triangles with the vertices of red(A), green(B), and blue(C). The color of any points inside the triangle depends on the points’ proportional distances towards the edges. When a point is closer to AB and AC, the point is more red.  When a point is closer to AC but further to AB and BC, it is more purple. The color transfers smoothly because of the calculation of each inside pixel’s proportional distances towards the three edges, and then getting the proportional RGB values. </p>
+<ul>
+    <li><p>Barycentric coordinates is a coordinate system that helps compute the coordinate of a point inside the triangle. The coordinate depends on the point(P)’s relative location to the triangle(ABC)’s vertices / the ratios of the areas of PAB, PAC, and PBC.</p></li>
+    <li><p>The images show the triangles with the vertices of red(A), green(B), and blue(C). The color of any points inside the triangle depends on the points’ proportional distances towards the edges. When a point is closer to AB and AC, the point is more red.  When a point is closer to AC but further to AB and BC, it is more purple. The color transfers smoothly because of the calculation of each inside pixel’s proportional distances towards the three edges, and then getting the proportional RGB values. </p></li>
 
 <div align="middle">
     <table style="width=100%">
@@ -127,7 +134,7 @@
         <p>I first implemented <code>rasterize_textured_triangle</code> function. Most of the codes are same from the ones in <code>rasterize_interpolated_color_triangle</code> function, except
         1. There is an if…else… statement depending on what psm equals to, either <code>sample_nearest</code> or <code>sample_bilinear</code> is called.
         2. Instead of calculating the color of each pixel through its barycentric coordinates, the function calls pixel sampling methods to get the color from the texture, in which the Vector2D is determined through the barycentric coordinates.</p>
-    <p>Nearest uses the sampled pixel’s nearest texture pixel as its color. Bilinear uses the sampled pixel’s nearest 4 texture pixels to calculate their weighted average color at the pixel’s location.</p></li>
+    <p><code>sample_nearest</code> uses the sampled pixel’s nearest texture pixel as its color. <code>sample_bilinear</code> uses the sampled pixel’s nearest 4 texture pixels to calculate their weighted average color at the pixel’s location.</p></li>
     <li>The below 4 figures show the screenshots using nearest sampling at 1 sample per pixel and at 16 samples per pixel, bilinear sampling at 1 sample per pixel and at 16 samples per pixel. There are larger difference between the nearest and bilinear when the sample rate is low. Bilinear works much better by smoothing out the edge and reducing the jaggies. When the sample rate becomes higher, there are less difference between the two filtering methods, since higher sample rate also helps antialias the image.  </li>
 </ul>
 
