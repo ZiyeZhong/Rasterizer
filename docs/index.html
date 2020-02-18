@@ -61,11 +61,7 @@
     </li>
     <li><p>The below figures show the same sharp angle at different sample rates.</p>
     </li>
-<<<<<<< HEAD
 
-=======
- 
->>>>>>> 92f9fd96e43df5788bacefc4a1bb5f84534aa0fa
   <div align="middle">
     <table style="width=100%">
       <tr>
@@ -95,8 +91,7 @@
 
 <h3 align="middle">Part 3: Transforms</h3>
 <ul>
-    <li><p>The robot is in the position of running. I used rotate and changed the values of translate to make the pose of the robot’s arms and legs look like running. The legs are moved lower so that the right leg won’t overlap with the right arm. The body’ s proportion was also changed and moved down to match the lower legs.</p>
-    </li>
+    <li><p>The robot is in the position of running. I used rotate and changed the values of translate to make the pose of the robot’s arms and legs look like running. The legs are moved lower so that the right leg won’t overlap with the right arm. The body’ s proportion was also changed and moved down to match the lower legs.</p></li>
 
 <div align="middle">
     <img src="images/task3/screenshot_2-16_16-42-54.png" align="middle" width="1000px"/>
@@ -139,7 +134,7 @@
         1. There is an if…else… statement depending on what psm equals to, either <code>sample_nearest</code> or <code>sample_bilinear</code> is called.
         2. Instead of calculating the color of each pixel through its barycentric coordinates, the function calls pixel sampling methods to get the color from the texture, in which the Vector2D is determined through the barycentric coordinates.</p>
     <p><code>sample_nearest</code> uses the sampled pixel’s nearest texture pixel as its color. <code>sample_bilinear</code> uses the sampled pixel’s nearest 4 texture pixels to calculate their weighted average color at the pixel’s location.</p></li>
-    <li>The below 4 figures show the screenshots using nearest sampling at 1 sample per pixel and at 16 samples per pixel, bilinear sampling at 1 sample per pixel and at 16 samples per pixel. There are larger difference between the nearest and bilinear when the sample rate is low. Bilinear works much better by smoothing out the edge and reducing the jaggies. When the sample rate becomes higher, there are less difference between the two filtering methods, since higher sample rate also helps antialias the image.  </li>
+    <li>The below 4 figures show the screenshots using nearest sampling at 1 sample per pixel and at 16 samples per pixel, bilinear sampling at 1 sample per pixel and at 16 samples per pixel. There are larger difference between the nearest and bilinear when the sample rate is low. Bilinear works much better by smoothing out the edge and reducing the jaggies. When the sample rate becomes higher, there are less difference between the two filtering methods, since higher sample rate also helps antialias the image.</li>
 </ul>
 
 <div align="middle">
